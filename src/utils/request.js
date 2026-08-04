@@ -21,6 +21,8 @@ service.interceptors.request.use(
         return Promise.reject(new Error('token 失效'))
       }
     }
+    // 配置国际化接口
+    config.headers['Accept-language'] = store.getters.language
     const token = getItem(TOKEN)
     if (token) {
       config.headers.Authorization = `Bearer ${token}`

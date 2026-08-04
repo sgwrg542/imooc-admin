@@ -2,7 +2,8 @@
   <div class="login-container">
     <el-form class="login-form" ref="loginFormRef" :model="form" :rules="loginRules">
       <div class="title-container">
-        <h3 class="title">用户登录</h3>
+        <h3 class="title">{{ $t('msg.login.title') }}</h3>
+        <lang-select class="lang-select"></lang-select>
       </div>
 
       <el-form-item prop="username">
@@ -35,20 +36,26 @@
           </span>
         </span>
       </el-form-item>
-
-      <el-button type="primary" :loading="loading" style="width: 100%; margin-bottom: 30px" @click="handleSubmit">登录</el-button>
+<!-- 登录按钮 -->
+      <el-button type="primary" :loading="loading" style="width: 100%; margin-bottom: 30px" @click="handleSubmit">{{ $t('msg.login.loginBtn') }}</el-button>
+      <div class="tips" v-html="$t('msg.login.desc')"></div>
     </el-form>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { Avatar } from '@element-plus/icons-vue'
 import SvgIcon from '@/components/SvgIcon/index.vue'
 import { validatePassword } from './rules'
 import { useStore } from 'vuex'
 import router from '@/router'
-
+import { useI18n } from 'vue-i18n'
+import LangSelect from '@/components/LangSelect/index.vue'
+import { watchSwitchLang } from '@/utils/i18n'
+watchSwitchLang(() => {
+  loginFormRef.value.validate()
+})
 // 判断表单是否为空
 const loginFormRef = ref(null)
 // 表单数据
@@ -62,16 +69,15 @@ const showPassword = ref(false)
 const togglePassword = () => {
   showPassword.value = !showPassword.value
 }
+const i18n = useI18n()
 // 表单验证规则
 const loginRules = {
-  username: [
-    { required: true, trigger: 'blur', message: '用户名为必填项' }
-  ],
+  username: [{ required: true, trigger: 'blur', message: computed(() => { return i18n.t('msg.login.usernameRule') }) }],
   password: [
     {
       required: true,
       trigger: 'blur',
-      validator: validatePassword
+      validator: validatePassword()
     }
   ]
 }
@@ -181,5 +187,15 @@ $cursor: #fff;
   color: $dark_gray;
   cursor: pointer;
   user-select: none;
-}
+ }
+ ::v-deep .lang-select{
+   position: absolute;
+   top: 4px;
+   right: 0;
+   background-color: #fff;
+   font-size: 22px;
+   padding: 4px;
+   border-radius: 4px;
+   cursor: pointer;
+   }
 </style>

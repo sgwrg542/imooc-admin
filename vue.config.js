@@ -8,6 +8,9 @@ function resolve (dir) {
 module.exports = defineConfig({
   transpileDependencies: true,
   devServer: {
+    client: {
+      overlay: false
+    },
     proxy: {
       '/api': {
         target: 'https://api.imooc-admin.lgdsunday.club/',

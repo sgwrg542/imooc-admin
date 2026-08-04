@@ -5,11 +5,12 @@
     </el-icon>
     <i v-else-if="isElIcon" class="sub-el-icon" :class="icon"></i>
     <svg-icon v-else :icon="icon" />
-    <span class="menu-title">{{ title }}</span>
+    <span class="menu-title">{{ generateTitle(title) }}</span>
   </div>
 </template>
 
 <script setup>
+import { generateTitle } from '@/utils/i18n'
 import { defineProps, computed, getCurrentInstance } from 'vue'
 
 const props = defineProps({

@@ -2,10 +2,15 @@
   <div class="navbar">
     <div class="navbar-left">
       <hamburger class="hamburger-container" />
-      <breadcrumb class="breadcrumb-container" />
+      <breadcrumb id="guide-breadcrumb" class="breadcrumb-container" />
     </div>
     <div class="right-menu">
+      <guide class="right-menu-item hover-effect" />
+      <header-search class="right-menu-item hover-effect"></header-search>
+      <screenfull class="right-menu-item hover-effect" />
+      <ThemePicker class="right-menu-item hover-effect"></ThemePicker>
       <!-- 头像 -->
+       <lang-select class="right-menu-item hover-effect" />
       <el-dropdown class="avatar-container" trigger="click">
         <div class="avatar-wrapper">
           <el-avatar shape="square" :size="40">
@@ -16,13 +21,13 @@
         <template #dropdown>
           <el-dropdown-menu class="user-dropdown">
             <router-link to="/">
-              <el-dropdown-item>首页 </el-dropdown-item>
+              <el-dropdown-item>{{ $t('msg.navBar.home') }} </el-dropdown-item>
             </router-link>
             <a target="_blank" href="">
-              <el-dropdown-item>课程主页</el-dropdown-item>
+              <el-dropdown-item>{{ $t('msg.navBar.course') }}</el-dropdown-item>
             </a>
             <el-dropdown-item divided @click="logout">
-              退出登录
+              {{ $t('msg.navBar.logout') }}
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>
@@ -36,6 +41,11 @@ import { useStore } from 'vuex'
 import { ref, watchEffect } from 'vue'
 import Hamburger from '@/components/Hamburger.vue'
 import Breadcrumb from '@/components/Breadcrumb/index.vue'
+import LangSelect from '@/components/LangSelect'
+import ThemePicker from '@/components/ThemeSelect/index'
+import screenfull from '@/components/Screenfull'
+import HeaderSearch from '@/components/HeaderSearch'
+import Guide from '@/components/Guide'
 
 const store = useStore()
 
@@ -56,6 +66,7 @@ const onAvatarError = (e) => {
 const logout = () => {
   store.dispatch('user/logout')
 }
+
 </script>
 
 <style lang="scss" scoped>
@@ -94,7 +105,17 @@ const logout = () => {
   align-items: center;
   float: right;
   padding-right: 16px;
-}
+  ::v-deep .right-menu-item {
+      display: inline-block;
+      padding: 0 18px 0;
+      font-size: 24px;
+      color: #5a5e66;
+      vertical-align: text-bottom;
+      &.hover-effect {
+        cursor: pointer;
+      }
+    }
+ }
 ::v-deep .avatar-container {
   cursor: pointer;
   .avatar-wrapper {

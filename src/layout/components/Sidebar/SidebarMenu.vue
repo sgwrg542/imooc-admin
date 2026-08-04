@@ -1,13 +1,13 @@
 <template>
   <!-- 一级 menu 菜单 -->
 <el-menu
-  :background-color="$store.getters.cssVar.menuBg"
-  :text-color="$store.getters.cssVar.menuText"
-  :active-text-color="$store.getters.cssVar.menuActiveText"
-  :unique-opened="true"
-  :collapse="!$store.getters.sidebarOpened"
-  router
-  :default-active="activeMenu"
+    :default-active="activeMenu"
+    :collapse="!$store.getters.sidebarOpened"
+    :background-color="$store.getters.cssVar.menuBg"
+    :text-color="$store.getters.cssVar.menuText"
+    :active-text-color="$store.getters.cssVar.menuActiveText"
+    :unique-opened="true"
+    router
 >
     <sidebar-item
       v-for="item in routes"
@@ -25,8 +25,9 @@ import SidebarItem from './sidebarItem.vue'
 
 // import { useStore } from 'vuex'
 // const store = useStore()
-// console.log('store实例：', store)
+// // console.log('store实例：', store)
 // console.log('cssVar：', store.getters.cssVar)
+// console.log(store.getters['app/cssVar'].menuActiveText)
 
 const router = useRouter()
 const routes = computed(() => {
@@ -40,4 +41,5 @@ const activeMenu = computed(() => {
   const { path } = route
   return path
 })
+
 </script>

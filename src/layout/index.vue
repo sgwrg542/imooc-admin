@@ -2,13 +2,16 @@
   <div class="app-wrapper " :class="[$store.getters.sidebarOpened ? 'openSidebar' : 'hideSidebar']">
    <!-- 左侧 menu -->
     <sidebar
+      id="guide-sidebar"
       class="sidebar-container"
-       :style="{ backgroundColor: variables.menuBg }"
+      :style="{ backgroundColor: $store.getters.cssVar.menuBg}"
     />
     <div class="main-container">
       <div class="fixed-header">
         <!-- 顶部的 navbar -->
         <navbar />
+        <!-- tags -->
+         <tags-view> id="guide-tags"</tags-view>
       </div>
       <!-- 内容区 -->
       <app-main />
@@ -21,7 +24,8 @@
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
 import AppMain from './components/AppMain'
-import variables from '@/styles/variables.scss'
+import TagsView from '@/components/TagsView'
+// import variables from '@/styles/variables.scss'
 </script>
 
 <style lang="scss" scoped>
@@ -52,9 +56,12 @@ import variables from '@/styles/variables.scss'
  }
 
 .sidebar-container {
-  /* 穿透到Sidebar子组件根元素 */
-  :deep(div) {
-    background-color: $menuBg;
+  // 让内部顶层容器继承父级动态背景，不再写死静态颜色
+  :deep(.el-scrollbar) {
+    background-color: inherit;
+  }
+  :deep(.el-menu) {
+    background-color: inherit;
   }
 }
 </style>
