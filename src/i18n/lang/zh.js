@@ -41,8 +41,8 @@ export default {
     closeOther: '关闭其他'
   },
   theme: {
-    themeColorChange: '主题色更换',
-    themeChange: '主题更换'
+    themeColorChange: '菜单背景色',
+    themeChange: '菜单背景色更换'
   },
   universal: {
     confirm: '确定',

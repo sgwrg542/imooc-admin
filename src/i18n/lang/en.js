@@ -41,8 +41,8 @@ export default {
     closeOther: 'Close Others'
   },
   theme: {
-    themeColorChange: 'Theme Color Change',
-    themeChange: 'Theme Change'
+    themeColorChange: 'Menu Background',
+    themeChange: 'Change Menu Background'
   },
   universal: {
     confirm: 'confirm',

@@ -70,7 +70,8 @@
     }
 
     .is-active > .el-submenu__title {
-      color: $subMenuActiveText ;
+      // 使用运行时 CSS 变量实现浅色背景下自适应，未设置时回退默认色
+      color: var(--menu-sub-active-text, $subMenuActiveText);
     }
 
     & .nest-menu .el-submenu > .el-submenu__title,

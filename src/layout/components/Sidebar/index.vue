@@ -6,7 +6,11 @@
         shape="square"
         src="https://m.imooc.com/static/wap/static/common/img/logo-small@2x.png"
       />
-      <h1 class="logo-title" v-if="$store.getters.sidebarOpened">
+      <h1
+        class="logo-title"
+        v-if="$store.getters.sidebarOpened"
+        :style="{ color: $store.getters.cssVar.menuText }"
+      >
         iMooc Admin
       </h1>
   </div>
@@ -31,7 +35,6 @@ const logoHeight = 44
   justify-content: center;
   .logo-title {
     margin-left: 10px;
-    color: #fff;
     font-weight: 600;
     line-height: 50px;
     font-size: 16px;

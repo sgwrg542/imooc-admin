@@ -6,7 +6,9 @@
       :class="isActive(tag) ? 'active' : ''"
       :style="{
         backgroundColor: isActive(tag) ? $store.getters.cssVar.menuBg : '',
-        borderColor: isActive(tag) ? $store.getters.cssVar.menuBg : ''
+        borderColor: isActive(tag) ? $store.getters.cssVar.menuBg : '',
+        color: isActive(tag) ? $store.getters.cssVar.menuText : '',
+        '--tag-active-text': isActive(tag) ? $store.getters.cssVar.menuText : ''
       }"
       v-for="(tag, index) in $store.getters.tagsViewList"
       :key="tag.fullPath"
@@ -121,10 +123,10 @@ watch(visible, val => {
       margin-right: 15px;
     }
     &.active {
-      color: #fff;
+      color: var(--tag-active-text, #fff);
       &::before {
         content: '';
-        background: #fff;
+        background: var(--tag-active-text, #fff);
         display: inline-block;
         width: 8px;
         height: 8px;

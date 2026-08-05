@@ -6,6 +6,7 @@
     :background-color="$store.getters.cssVar.menuBg"
     :text-color="$store.getters.cssVar.menuText"
     :active-text-color="$store.getters.cssVar.menuActiveText"
+    :style="{ '--menu-sub-active-text': $store.getters.cssVar.subMenuActiveText }"
     :unique-opened="true"
     router
 >

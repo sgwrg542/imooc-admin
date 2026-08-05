@@ -17,7 +17,6 @@
 </template>
 
 <script setup>
-import { generateNewStyle, writeNewStyle } from '@/utils/theme'
 import { defineProps, defineEmits, ref } from 'vue'
 import { useStore } from 'vuex'
 const store = useStore()
@@ -40,8 +39,8 @@ const predefineColors = [
   'hsla(209, 100%, 56%, 0.73)',
   '#c7158577'
 ]
-// 默认色值
-const mColor = ref(store.getters.mainColor)
+// 默认色值（菜单背景色）
+const mColor = ref(store.getters.cssVar.menuBg)
 defineProps({
   modelValue: {
     type: Boolean,
@@ -56,18 +55,14 @@ const closed = () => {
 }
 /**
  * 确定
- * 1. 修改主题色
- * 2. 保存最新的主题色
+ * 1. 仅修改菜单背景色（不影响 element-plus 主色 / 按钮颜色）
+ * 2. 保存最新的背景色
  * 3. 关闭 dialog
  */
-const confirm = async () => {
-  // 1.获取主题色
-  const newStyleText = await generateNewStyle(mColor.value)
-  //  1.2写入主题色
-  writeNewStyle(newStyleText)
-  // 2. 保存最新的主题色
-  store.commit('theme/setMainColor', mColor.value)
-  // 3. 关闭 dialog
+const confirm = () => {
+  // 只改侧边栏/菜单背景色，按钮等 element-plus 主色保持不变
+  store.commit('theme/setMenuBg', mColor.value)
+  // 关闭 dialog
   closed()
 }
 </script>
